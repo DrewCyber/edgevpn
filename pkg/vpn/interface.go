@@ -1,5 +1,5 @@
-//go:build !windows && !darwin && !freebsd
-// +build !windows,!darwin,!freebsd
+//go:build !windows && !darwin && !freebsd && !android
+// +build !windows,!darwin,!freebsd,!android
 
 /*
 Copyright © 2021-2022 Ettore Di Giacinto <mudler@mocaccino.org>

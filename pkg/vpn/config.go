@@ -41,6 +41,9 @@ type Config struct {
 	ChannelBufferSize int
 	MaxStreams        int
 	lowProfile        bool
+
+	// FileDescriptor is used on Android to accept TUN interface FD from VpnService
+	FileDescriptor int
 }
 
 type Option func(cfg *Config) error
@@ -159,6 +162,13 @@ func WithInterfaceName(i string) func(cfg *Config) error {
 func WithInterfaceAddress(i string) func(cfg *Config) error {
 	return func(cfg *Config) error {
 		cfg.InterfaceAddress = i
+		return nil
+	}
+}
+
+func WithFileDescriptor(fd int) func(cfg *Config) error {
+	return func(cfg *Config) error {
+		cfg.FileDescriptor = fd
 		return nil
 	}
 }
