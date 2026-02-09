@@ -126,9 +126,10 @@ func stopLogForwarding() {
 //   - api: Enable API server for status inspection
 //   - fd: File descriptor from Android VpnService (or -1 to skip VPN)
 //   - dataDir: Directory for storing state (leases, blockchain, etc.)
+//   - address: VPN interface address in CIDR notation (e.g., "10.1.0.1/24")
 //
 // Returns empty string on success, error message on failure
-func Start(token string, dhcp bool, api bool, fd int64, dataDir string) string {
+func Start(token string, dhcp bool, api bool, fd int64, dataDir string, address string) string {
 	mu.Lock()
 	defer mu.Unlock()
 
